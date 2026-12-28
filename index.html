@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Whole Kitchen</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Meals that fit your calories, from the food you have.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kitchen"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1b61b3">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<script src="phone.js"></script>
+<style>
+@font-face{font-family:Gabarito;src:url(font/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
+body{padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}#toast{bottom:calc(22px + env(safe-area-inset-bottom))}#hint2{margin:0 0 24px;padding:12px 16px;border-radius:14px;background:#ffcf3f;color:#12284a}
+:root{color-scheme:light dark;--bg:light-dark(#1b61b3,#0b2547);--tile:light-dark(#2e70c0,#133460);--ink:light-dark(#fff,#eaf3ff);--soft:light-dark(#dcebfd,#b5cdeb);--accent:#ffcf3f;--on:#12284a;
+--field:light-dark(#fffdf7,#143460);--fink:light-dark(#12284a,#eef5ff);--fsoft:light-dark(#4a5d7c,#b5cdeb);--facc:light-dark(#cf3517,#ff9a78);--steel:#dbe5ee;--steel2:#a3b6c7;--wood:light-dark(#d79a5b,#8f5f34);--wood2:light-dark(#b87a3f,#6f4826)}
+.box,#drop,#menu,textarea,select,.meal,#pantry input{--ink:var(--fink);--soft:var(--fsoft);--accent:var(--facc);--on:light-dark(#fff,#0b2547);color:var(--ink)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;overflow-x:clip;background:linear-gradient(var(--tile) 2px,#0000 2px) 0 0/64px 64px,linear-gradient(90deg,var(--tile) 2px,#0000 2px) 0 0/64px 64px,var(--bg);color:var(--ink);font:17px/1.5 Gabarito,"Trebuchet MS",sans-serif}
+main{max-width:720px;margin:auto;padding:clamp(12px,2vw,24px) max(5vw,16px) 40px}
+#counter{display:block;width:100%;height:150px;margin-bottom:-1px}
+h1{font-size:clamp(32px,6vw,44px);line-height:1.05;margin:0 0 clamp(28px,5vw,44px)}
+section{margin-bottom:36px}
+h2,.big label{display:block;font-size:20px;font-weight:700;line-height:1.3;margin:0 0 10px}
+small{font-size:15px;font-weight:400;color:var(--soft)}
+input,button{font:inherit;color:inherit}
+.box{display:flex;align-items:baseline;gap:8px;background:var(--field);border:2px solid var(--field);border-radius:14px;padding:0 16px;cursor:text}
+.box input{flex:1;width:100%;border:0;outline:0;background:none;padding:10px 0;font-size:24px;font-weight:500}
+.big .box{border-radius:22px;padding:0 24px}
+.big{padding-top:0}.big label{margin-bottom:28px}.big .box{position:relative;box-shadow:0 8px 0 var(--steel2)}
+.big .box::before{content:"";position:absolute;left:8%;right:8%;top:-22px;height:14px;border-radius:4px 4px 12px 12px;background:var(--steel);box-shadow:inset 0 -5px 0 var(--steel2)}
+.big .box::after{content:"";position:absolute;left:calc(50% - 45px);width:90px;top:-9px;height:9px;background:var(--steel2)}
+.big input{font-size:clamp(60px,15vw,112px);font-weight:700;line-height:1.1;padding:12px 0}
+.big .box span{font-size:22px}
+::placeholder{color:var(--ink);opacity:.28}
+.box:focus-within,button:focus-visible,.opt:has(:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.three label{display:block;margin-bottom:4px}
+#sum{margin:12px 0 0}#sum.over{color:var(--accent);font-weight:700}
+#drop,#menu,textarea,select,#pantry input{border-color:var(--field)!important}#menu{box-shadow:0 10px 0 -4px light-dark(#0f4486,#05162d)}
+#drop{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 18px;text-align:start;font-size:20px;font-weight:500;background:var(--field);border:2px solid var(--ink);border-radius:14px;cursor:pointer}
+#drop svg{flex:none;transition:transform .15s}#drop[aria-expanded=true] svg{transform:rotate(180deg)}
+#menu{margin-top:8px;background:var(--field);border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.opt{display:flex;align-items:center;gap:14px;padding:12px 18px;cursor:pointer}
+.opt:has(:focus-visible){outline-offset:-4px;border-radius:12px}
+.opt+.opt{border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.opt input{appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--ink);border-radius:7px;display:grid;place-items:center;outline:0;cursor:pointer}
+.opt input:checked{background:var(--accent);border-color:var(--accent)}
+.opt input:checked::after{content:"";width:7px;height:13px;border:solid var(--on);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.opt b{display:block;font-size:19px;line-height:1.25}
+#bar{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:0 0 44px;padding-bottom:26px}
+.slab{position:absolute;bottom:0;left:calc(50% - 50vw);width:100vw;height:44px;background:linear-gradient(var(--wood) 26px,var(--wood2) 26px);border-top:3px solid light-dark(#e9b57c,#a9764a);box-shadow:0 10px 0 light-dark(#0f448680,#05162d99)}
+#tabs{position:relative;display:flex;gap:10px}
+#tabs button{min-height:52px;padding:8px 18px 16px;font-size:20px;font-weight:700;background:var(--steel2);color:#12284a;border:0;border-radius:12px 12px 3px 3px;box-shadow:0 5px 0 #0003;cursor:pointer}
+#tabs [aria-selected=true]{background:#fffdf7;box-shadow:inset 0 -8px 0 #ffcf3f,0 5px 0 #0003}
+#bell{position:relative;flex:none;width:84px;padding:0;border:0;background:none;border-radius:12px;cursor:pointer}#bell svg{display:block;width:100%;overflow:visible}
+@media(max-width:430px){#bar{gap:6px}#tabs{gap:6px}#tabs button{padding-inline:9px;font-size:17px;white-space:nowrap}#bell{width:58px}}
+@media(max-width:365px){#tabs{gap:4px}#tabs button{padding-inline:7px;font-size:15px}#bell{width:46px}}
+.h{display:block;font-size:20px;font-weight:700;margin-bottom:10px}
+textarea,select{font:inherit;background:var(--field);border:2px solid var(--ink);border-radius:14px}
+textarea{display:block;width:100%;padding:12px 16px;font-size:19px;resize:vertical}select{min-height:48px;padding:6px 12px}
+textarea:focus-visible,select:focus-visible,li input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.btn{min-height:52px;padding:10px 22px;font-size:19px;font-weight:700;background:var(--steel);color:#12284a;border:2px solid var(--steel);box-shadow:0 4px 0 light-dark(#0f4486,#05162d);border-radius:14px;cursor:pointer}
+.btn.alt{background:none;color:var(--ink);border-color:var(--ink);box-shadow:none}#create,#make{background:#ffcf3f;border-color:#ffcf3f}.btn:active{transform:translateY(3px);box-shadow:none}.btn:disabled{opacity:.6;cursor:default}
+ul{list-style:none;margin:0;padding:0}
+#pantry li{grid-template-columns:minmax(0,1fr) auto auto}#pantry small{display:block}
+.meal li span{text-align:right}.meal li span small{display:block}#pantry .fix{font-size:15px;text-align:left;min-height:32px}#pantry select{width:100%;max-width:320px;margin-top:6px}#pantry .amt{display:flex;align-items:center;gap:6px}
+#pantry input{width:76px;min-height:44px;padding:4px 8px;text-align:right;background:var(--field);border:2px solid var(--ink);border-radius:10px}
+.x{width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer}
+.meal{background:var(--field);border-radius:18px;padding:clamp(18px,4vw,32px);padding-top:52px;position:relative;overflow:hidden;scroll-margin-top:16px;outline:0}
+.meal::before{content:"";position:absolute;inset:0 0 auto;height:28px;background:conic-gradient(#cf3517 25%,#f0a08d 0 50%,#fff 0 75%,#f0a08d 0) 0 0/28px 28px}
+.meal h2{font-size:clamp(28px,5vw,38px);line-height:1.08}.meal h3{font-size:20px;margin:24px 0 6px}
+.meal li{grid-template-columns:minmax(0,1fr) auto}.meal ol{list-style:decimal;padding-left:24px}.meal ol li{display:list-item;border:0;padding:5px 0}
+.two{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.two .btn{min-height:60px;font-size:22px}
+#go p{margin:10px 0}#found,#made{margin-top:20px}#found h2{margin-bottom:6px}
+#found>details li{display:block;padding:14px 0}#found{scroll-margin-top:16px}#found .meal{margin:16px 0;padding-top:44px}#found .meal h3{margin:0 0 6px;font-size:23px;line-height:1.15}.tots{display:flex;flex-wrap:wrap;gap:2px 16px}.tots b{font-size:20px}#found li a{display:inline-flex;align-items:center;min-height:44px}#found li p{margin:4px 0 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin:18px 0 0}
+.facts b{display:block;font-size:28px;line-height:1.1}
+#foods h2{font-size:clamp(24px,4vw,30px);line-height:1.1;margin:0 0 6px}#foods p{margin:0 0 14px}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+#chips button{min-height:44px;padding:6px 16px;background:none;border:2px solid var(--ink);border-radius:22px;cursor:pointer}
+#chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:4px 18px;align-items:center;padding:11px 0;border-top:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+li b{overflow-wrap:anywhere;font-size:19px;line-height:1.2}
+.m{font-size:15px;line-height:1.35}.m+.m{margin-top:7px}
+.m i{display:block;height:9px;border-radius:5px;margin-top:3px;background:var(--ink)}.m.s i{background:var(--accent)}
+.line{min-height:44px;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+details{margin-top:14px}summary{min-height:44px;padding:9px 0;font-weight:700;cursor:pointer}details p{max-width:66ch}a{color:inherit}
+[hidden]{display:none!important}
+@media(max-width:520px){.three{gap:8px}.box{padding:0 10px}.big .box{padding:0 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.meal{transition:background-color .35s}.meal::before{transition:opacity .35s}main[inert]~#counter{visibility:hidden}.plating .meal{background-color:transparent;overflow:visible;transition:none}.plating .meal::before{opacity:0;transition:none}
+#railbox,#rail{height:196px}#rail{position:relative;z-index:1;background:linear-gradient(#eef3f7 5px,#a3b6c7 5px) 0 20px/100% 12px no-repeat}
+#slots{display:flex;height:100%;max-width:1240px;margin:auto;padding:0 8px;overflow:auto hidden;scrollbar-width:none}#slots::-webkit-scrollbar{display:none}
+#slots li{flex:1 0 118px;display:flex;justify-content:center;align-items:flex-start;padding:0;border:0;position:relative}
+.tool{display:block;width:100px;height:190px}
+.tick{position:relative;margin-top:16px;width:108px;height:164px;padding:24px 9px 14px;display:flex;flex-direction:column;text-align:left;border:0;background:none;color:#12284a;cursor:pointer;transform:rotate(var(--a,0deg));transform-origin:50% 8px;transition:transform .2s;filter:drop-shadow(0 3px 0 #0003);line-height:1.15}
+.tick:hover{transform:rotate(0) translateY(3px)}.tick:focus-visible{outline-offset:0;border-radius:4px}
+.tick::before,.paper::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#cf3517,#cf3517) 0 0/100% 7px no-repeat,#fffdf7;-webkit-mask:conic-gradient(from 135deg at 50% calc(100% - 7px),#0000 90deg,#000 0) 50% 0/14px 100%;mask:conic-gradient(from 135deg at 50% calc(100% - 7px),#0000 90deg,#000 0) 50% 0/14px 100%}
+.tick::after{content:"";position:absolute;left:50%;top:0;width:44px;height:15px;margin-left:-22px;border-radius:4px;background:linear-gradient(#66788a 4px,#2b3440 4px)}
+.tick i{font-style:normal;font-size:13px;font-weight:700;color:#b52c10;margin-bottom:3px}.tick b{font-size:15px;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}.tick span{margin-top:auto;border-top:2px dashed #b9c3d0;padding-top:4px;font-size:16px;font-weight:700}
+.fly{position:fixed!important;margin:0!important;z-index:14;pointer-events:none}
+#order{width:min(430px,92vw);max-width:none;max-height:92dvh;padding:0;border:0;background:none;color:#12284a;overflow:auto;overscroll-behavior:contain;--ink:#12284a;--soft:#4a5d7c;--accent:#cf3517}#order::backdrop{background:#071a35c9}
+.paper{position:relative;z-index:0;padding:30px 26px 34px}.paper h2{font-size:30px;line-height:1.08;margin:6px 0 10px;outline:0}.paper h3{font-size:19px;margin:20px 0 4px}.paper p{margin:0 0 8px}
+.paper .no{font-weight:700;color:#b52c10}.paper li{grid-template-columns:minmax(0,1fr) auto;border-top:2px dashed #c6ced9}.paper li span{text-align:right}.paper li small{display:block}.paper ol{list-style:decimal;padding-left:22px}.paper ol li{display:list-item;border:0;padding:4px 0}
+#lines li{gap:2px 12px;padding-bottom:4px}.two2{grid-column:1/-1;display:flex;gap:24px}.two2 [data-r]{display:inline-flex;align-items:center;gap:6px}#swapped{scroll-margin-bottom:96px}#lines #swapped{grid-column:1/-1;margin:0 0 6px}#lines .line{color:#b52c10;font-weight:700}
+#swap{grid-column:1/-1;padding:12px;margin:4px 0 6px;border-radius:14px;background:#e6eefb}#swap label{font-weight:700}#swap .ask{display:flex;gap:8px;margin:6px 0 8px}
+#swap input{flex:1;width:100%;min-height:48px;padding:6px 12px;font-size:18px;background:#fff;color:#12284a;border:2px solid #12284a;border-radius:12px}#swap ::placeholder{opacity:.55}#swap .btn{min-height:48px;padding:6px 16px;font-size:17px;background:#ffcf3f;border-color:#ffcf3f;box-shadow:none}
+#swapsay{font-size:15px;line-height:1.35}#swap .pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;width:100%;min-height:48px;padding:8px 4px;text-align:left;background:none;border:0;border-top:1px solid #12284a40;cursor:pointer}#swap .pick small{grid-column:1/-1}#swap .pick[aria-expanded=true] b{color:#b52c10}
+#swap .size{display:flex;align-items:center;gap:8px;padding:2px 4px 12px}#swap .size input{flex:none;width:76px;text-align:right}#swap .size span{white-space:nowrap}#swap .size .btn{margin-left:auto}#swap,#swap .size{scroll-margin-bottom:96px}
+.acts{position:sticky;bottom:0;z-index:1;display:flex;gap:12px;padding:12px 4px 10px}.acts .btn{flex:1}#erase{background:#cf3517;border-color:#cf3517;color:#fff}
+.toss{position:fixed;inset:0;z-index:20;overflow:hidden;touch-action:none;background:#071a35c9;transition:opacity .25s}.toss>*{position:absolute;left:0;top:0}.toss .paper{margin:0;color:#12284a;--ink:#12284a;--soft:#4a5d7c}.toss svg{overflow:visible}
+.wad>div,.wad>svg{position:absolute;left:0;top:0;width:100%;height:100%}.wad>div{overflow:hidden}
+#salt{position:fixed;right:max(8px,env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));z-index:12;width:52px;height:74px;padding:0;border:0;background:none;border-radius:14px;cursor:pointer;filter:drop-shadow(0 4px 0 #0004)}#salt svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 90%}#salt .off,#salt[aria-pressed=true] .on{display:none}#salt[aria-pressed=true] .off{display:inline}
+@media(max-width:700px){#toast{margin-bottom:72px}#hob{padding-right:66px!important}}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:13;width:max-content;max-width:92vw;display:flex;align-items:center;gap:14px;padding:10px 20px;background:#fffdf7;color:#12284a;border-radius:14px;box-shadow:0 5px 0 #0004;font-weight:700}#toast:empty{display:none}#toast button{min-height:44px;color:#b52c10;font-weight:700}
+#found .hang{margin-right:16px}#found .hang:disabled{text-decoration:none;opacity:.8;cursor:default}
+#stove{position:fixed;inset:0;z-index:9;overflow:hidden;touch-action:none}
+#hob{position:absolute;inset:auto 0 0;height:112px;background:linear-gradient(#eef3f7,#c3d0dc);border-top:10px solid #2b3440;color:#12284a;display:flex;justify-content:center;align-items:center;gap:18px;padding:0 16px;z-index:3}
+#hob b{font-size:21px;line-height:1.2}#hob button{min-height:48px;padding:6px 20px;font-weight:700;background:#cf3517;color:#fff;border:0;border-radius:12px;cursor:pointer}
+#hob i{flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(#cf3517,#cf3517) 50% 5px/5px 15px no-repeat,#2b3440}
+#stove>svg,.bit{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}
+.bit{width:60px;height:60px;margin:-30px 0 0 -30px}#pan1{z-index:0}#bits{position:absolute;inset:0;z-index:1}#pan2,#box2{z-index:2}#box1{z-index:0}
+#tag{position:absolute;left:0;top:0;z-index:4;max-width:min(300px,86vw);padding:8px 16px;border-radius:14px;background:#fffdf7;color:#12284a;text-align:center;line-height:1.25;opacity:0;pointer-events:none;box-shadow:0 5px 0 #0003}#tag b{display:block;font-size:19px}#tag span{font-size:16px;color:#b52c10}#tag.ok span{color:#2c7a2a;font-weight:700}
+#sticks{position:absolute;left:0;top:0;z-index:95;opacity:0;will-change:transform}
+#fire path{transform-box:fill-box;transform-origin:50% 100%;animation:fl .32s infinite alternate ease-in-out}#fire path:nth-child(2n){animation-delay:-.2s}
+@keyframes fl{from{transform:scaleY(.65)}to{transform:scaleY(1.15)}}
+.steam{position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;opacity:0;animation:st 2.4s infinite linear}
+@keyframes st{0%{opacity:0;transform:none}25%{opacity:.4}100%{opacity:0;transform:translate(14px,-190px) scale(2.6)}}
+#stove.takeout #hob{background:linear-gradient(#d79a5b,#c98a4b);border-color:#b87a3f}#stove.takeout :is(#hob i,#pan1,#pan2,#fire,.steam),#stove:not(.takeout) :is(#box1,#box2){display:none}
+@media(max-width:520px){#hob i{display:none}}
+</style></head><body>
+<section id="railbox" aria-label="Meal tickets"><div id="rail"><ul id="slots"></ul></div></section><main>
+<h1>Whole Kitchen</h1>
+<p id="hint2" hidden><b>Add this to your Home Screen first.</b> Tap Share, then Add to Home Screen, and open it from there. Anything saved here in Safari stays in Safari.</p>
+<div id="bar"><div class="slab"></div>
+<div id="tabs" role="tablist" aria-label="Whole Kitchen">
+<button type="button" role="tab" id="tab-goals" aria-controls="p-goals" aria-selected="true">House Special</button>
+<button type="button" role="tab" id="tab-ingredients" aria-controls="p-ingredients" aria-selected="false" tabindex="-1">Ingredients<span id="count"></span></button>
+</div>
+<button type="button" id="bell" aria-label="Ring the bell"><svg viewBox="0 0 100 74" aria-hidden="true"><ellipse cx="50" cy="69" rx="48" ry="6" fill="#0003"/><g id="knob"><rect x="46" y="6" width="8" height="16" fill="#a3b6c7"/><rect x="38" y="1" width="24" height="9" rx="4.500" fill="#dbe5ee"/></g><g id="dome"><path d="M10 56C10 32 26 16 50 16s40 16 40 40z" fill="#ffcf3f"/><path d="M62 18c17 5 28 19 28 38H72c2-16-1-29-10-38z" fill="#d99a1c"/><path d="M22 46c2-10 8-17 16-20" fill="none" stroke="#fff3c4" stroke-width="5" stroke-linecap="round"/></g><rect x="4" y="55" width="92" height="13" rx="5" fill="#2b3440"/></svg></button>
+</div>
+<div id="p-goals" role="tabpanel" aria-labelledby="tab-goals">
+<section class="big">
+<label for="calories">Calories available</label>
+<div class="box"><input id="calories" inputmode="decimal" autocomplete="off" placeholder="2000"><span>kcal</span></div>
+</section>
+<section role="group" aria-labelledby="mh">
+<h2 id="mh">Macros <small>(optional)</small></h2>
+<div class="three">
+<div><label for="protein">Protein</label><div class="box"><input id="protein" inputmode="decimal" autocomplete="off"><span>g</span></div></div>
+<div><label for="carbs">Carbs</label><div class="box"><input id="carbs" inputmode="decimal" autocomplete="off"><span>g</span></div></div>
+<div><label for="fats">Fats</label><div class="box"><input id="fats" inputmode="decimal" autocomplete="off"><span>g</span></div></div>
+</div>
+<p id="sum" aria-live="polite" hidden></p>
+</section>
+<section id="pri">
+<h2 id="ph">What matters most <small>(pick any)</small></h2>
+<button id="drop" type="button" aria-expanded="false" aria-controls="menu" aria-labelledby="ph picked"><span id="picked">Choose options</span><svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l8 8 8-8"/></svg></button>
+<div id="menu" role="group" aria-labelledby="ph" hidden>
+<label class="opt"><input type="checkbox" id="volume" data-n="Volume"><span><b>Volume</b><small>More food for the calories</small></span></label>
+<label class="opt"><input type="checkbox" id="taste" data-n="Taste"><span><b>Taste</b><small>Flavor comes first</small></span></label>
+<label class="opt"><input type="checkbox" id="satiation" data-n="Satiation"><span><b>Satiation</b><small>Keeps you full</small></span></label>
+</div>
+</section>
+<section id="go">
+<div class="row"><label for="share2">Use</label><select id="share2"><option value="1">all</option><option value="0.5">half</option><option value="0.3333">a third</option><option value="0.25">a quarter</option></select><span>of my calories and macros</span></div>
+<p id="aim2"></p>
+<label for="term" class="h">Search for <small>(optional)</small></label>
+<div class="box"><input id="term" autocomplete="off" placeholder="chicken, rice, yogurt..."></div>
+<div class="two"><button id="search" class="btn" type="button">Search</button><button id="create" class="btn" type="button">Create</button></div>
+<p><small>Search builds meals that fit from a list of 702 foods. Create uses the same list to make a meal from the foods on your Ingredients tab.</small></p>
+<p id="gmsg" role="status"></p><button id="stop2" class="line" type="button" hidden>Stop</button>
+<div id="made" class="meal" hidden></div>
+<div id="found" hidden></div>
+</section>
+<p id="tnote" hidden>Taste has no published index, so it doesn't change this ranking. It does shape the meals Create makes.</p>
+<section id="foods" hidden>
+<h2 id="fh"></h2><p id="fp"></p>
+<div id="chips" role="group" aria-label="Food type"></div>
+<ol id="list"></ol>
+<button id="more" class="line" type="button"></button>
+<details><summary>Where these scores come from</summary>
+<p><b>Volume</b> uses energy density, the measure behind the Volumetrics diet: how many calories are in each gram. It is shown here as the grams you can eat for 100 kcal. Under 0.6 kcal per gram counts as very low, 0.6 to 1.5 as low, 1.6 to 3.9 as medium and 4 or more as high (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5687574">review of the research</a>).</p>
+<p><b>Satiation, measured</b> is the 1995 Satiety Index by Holt and colleagues. Groups of 11 to 13 people ate 240 kcal of a food and rated their fullness for two hours. White bread is 100 (<a href="https://researchers.mq.edu.au/en/publications/a-satiety-index-of-common-foods/">study</a>, <a href="https://en.wikipedia.org/wiki/Insulin_index">scores</a>).</p>
+<p><b>Satiation, estimated</b> covers foods that study didn't test. It uses the Fullness Factor, a formula based on calories, protein, fiber and fat (<a href="https://patents.google.com/patent/US7620531">formula</a>), rescaled so white bread is 100. On the 34 tested foods here it follows the measured order fairly well (rank correlation 0.76), but it can miss: it puts boiled potatoes at 134, and people scored them 323. Drinks, sauces and baking items are left out of the ranking. The study's authors thought the jelly bean score was inflated because eating that many made people queasy.</p>
+<p><b>Both ticked</b> averages each food's rank on the two scores. Nutrition values are from the USDA National Nutrient Database, release 28, and from brand labels in USDA's branded foods list. Brands were compared with each other, and outliers were left out. The satiety study was small, so treat the scores as a guide.</p>
+</details>
+</section>
+<button id="clear" class="line" type="button" hidden>Clear goals</button>
+</div>
+<div id="p-ingredients" role="tabpanel" aria-labelledby="tab-ingredients" hidden>
+<section>
+<label for="draft" class="h">What food do you have?</label>
+<textarea id="draft" rows="3" placeholder="6 eggs, spinach, 1 lb chicken breast, rice"></textarea>
+<div class="row"><button id="add" class="btn" type="button">Add foods</button><button id="up" class="btn alt" type="button">Upload a list</button><input id="file" type="file" multiple hidden></div>
+<p id="hint"><small>A list can be a .txt or .csv file.</small></p>
+<p id="msg" role="status"></p>
+</section>
+<section id="have">
+<h2>Your ingredients</h2>
+<p id="none">Nothing here yet. Add what you have and it will be listed here.</p>
+<ul id="pantry"></ul>
+<p id="where"></p>
+</section>
+<section id="cook">
+<h2>Create a meal</h2>
+<div class="row"><label for="share">Use</label><select id="share"><option value="1">all</option><option value="0.5">half</option><option value="0.3333">a third</option><option value="0.25">a quarter</option></select><span>of my calories and macros</span></div>
+<p id="aim"></p>
+<div class="row"><button id="make" class="btn" type="button">Create</button><button id="stop" class="line" type="button" hidden>Stop</button></div>
+<p id="mmsg" role="status"></p>
+</section>
+<section id="meal" class="meal" hidden></section>
+<details id="move"><summary>Move my kitchen to another device</summary>
+<p>Copy everything here, then open Whole Kitchen on the other device and paste it in this same spot. It carries your ingredients, tickets and goals.</p>
+<div class="row"><button id="mcopy" class="btn" type="button">Copy my kitchen</button></div>
+<label for="mtext" class="h">Paste a copied kitchen</label>
+<textarea id="mtext" rows="3" autocomplete="off" spellcheck="false"></textarea>
+<div class="row"><button id="mpaste" class="btn alt" type="button">Add it here</button></div>
+<p id="mvmsg" role="status"></p></details>
+</div>
+</main>
+<svg id="counter" viewBox="0 0 900 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path d="M-900 104H1800V150H-900z" fill="var(--wood)"/><path d="M-900 104H1800v9H-900z" fill="var(--wood2)"/><path d="M-60 132h240M330 126h180M610 138h260" stroke="var(--wood2)" stroke-width="3" stroke-linecap="round"/>
+<g><circle cx="376" cy="50" r="19" fill="#cf3517"/><circle cx="410" cy="44" r="20" fill="#e2502f"/><circle cx="444" cy="51" r="18" fill="#cf3517"/><path d="M404 26l6 7 7-7" stroke="#3f8f3a" stroke-width="5" fill="none"/><path d="M340 56h140q-6 48-46 50h-48q-40-2-46-50z" fill="#fffdf7"/><path d="M446 56h34q-6 48-46 50h-14q26-14 26-50z" fill="#c9d6e2"/></g>
+<g><rect x="532" y="44" width="34" height="62" rx="6" fill="#b87a3f"/><rect x="537" y="28" width="24" height="18" rx="8" fill="#8f5f34"/><path d="M552 44h14v62h-14z" fill="#8f5f34" opacity=".5"/></g>
+<g><path d="M262 104c-8-34 4-50 22-50s30 16 22 50z" fill="#fff4dc"/><path d="M290 55c16 4 24 20 16 49h-12c6-20 4-38-4-49z" fill="#e8d3a8"/></g>
+</svg>
+<div id="stove" hidden>
+<svg id="pan1" width="440" height="190" viewBox="-160 -60 440 190"><ellipse rx="146" ry="36" fill="#3a4552"/><ellipse cy="5" rx="132" ry="28" fill="#20272f"/><path d="M-96 12a110 20 0 0 0 80 16" stroke="#4d5a69" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+<div id="bits"></div><div id="tag" aria-hidden="true"></div>
+<svg id="pan2" width="440" height="190" viewBox="-160 -60 440 190"><path d="M138 8l116-22q18-2 18 10t-16 13L134 30z" fill="#b87a3f"/><path d="M134 22l122-19q12-2 16-7 0 11-16 13L130 34z" fill="#8f5f34"/><path d="M-146 0a146 36 0 0 0 292 0q-4 50-46 58H-100q-42-8-46-58z" fill="#2b3440"/><path d="M60 33a146 36 0 0 0 86-33q-4 50-46 58H40q18-8 20-25z" fill="#161b21"/><path d="M-146 0a146 36 0 0 0 292 0" fill="none" stroke="#6d7d8e" stroke-width="5"/></svg>
+<svg id="box1" width="300" height="320" viewBox="-150 -150 300 320"><path d="M-95 2L-74-50H74L95 2z" fill="#e4e0d6"/><path d="M-95 2l-34-34 18-26 30 44zM95 2l34-34-18-26-30 44z" fill="#fffdf7"/><path d="M-95 0H95L84 60H-84z" fill="#a99f8c"/></svg>
+<svg id="box2" width="300" height="320" viewBox="-150 -150 300 320"><path d="M-96 0H96L68 150H-68z" fill="#fffdf7"/><path d="M52 0h44L68 150H34z" fill="#dcd6c9"/><path d="M-96 0l42 34L-68 150M96 0L54 34l14 116" fill="none" stroke="#c9c1b1" stroke-width="2"/>
+<g><circle cx="-2" cy="80" r="35" fill="#cf3517"/><path d="M-24 80h44q-3 22-22 22t-22-22z" fill="#fffdf7"/><path d="M-8 76l24-22M2 77l22-17" stroke="#fffdf7" stroke-width="4" stroke-linecap="round"/></g>
+<path id="wire" d="M-90 12C-84-150 84-150 90 12" fill="none" stroke="#a3b6c7" stroke-width="5" stroke-linecap="round"/></svg>
+<svg id="fire" width="240" height="46" viewBox="0 0 240 46" style="z-index:0"><path d="M14 46q-10-18 8-40 16 24 8 40zM54 46q-10-20 8-42 16 24 8 42z" fill="#6fd0ff"/><path d="M94 46q-10-20 8-44 16 26 8 44zM134 46q-10-20 8-44 16 26 8 44z" fill="#ffcf3f"/><path d="M174 46q-10-20 8-42 16 24 8 42zM212 46q-10-18 8-40 16 24 8 40z" fill="#6fd0ff"/></svg>
+<div id="hob"><i></i><b role="status" id="hobmsg">Cooking your meal...</b><button type="button" id="stop3">Stop</button><i></i></div>
+</div>
+<button type="button" id="salt" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 56 80" aria-hidden="true"><path d="M14 27h28l8 44q1 7-6 7H12q-7 0-6-7z" fill="#fffdf7" stroke="#12284a" stroke-width="3" stroke-linejoin="round"/><path d="M37 29h4l7 42q1 5-4 5h-6q5-22-1-47z" fill="#c9d6e2"/><path d="M12 27V19Q12 3 28 3t16 16v8q0 2-2 2H14q-2 0-2-2z" fill="#a3b6c7" stroke="#12284a" stroke-width="3"/><g fill="#12284a"><circle cx="21" cy="14" r="2"/><circle cx="28" cy="10" r="2"/><circle cx="35" cy="14" r="2"/><circle cx="28" cy="17" r="2"/></g><path d="M14 48h6l8-7v24l-8-7h-6z" fill="#12284a"/><path class="on" d="M33 47q4 6 0 12M38 43q7 10 0 20" fill="none" stroke="#12284a" stroke-width="3" stroke-linecap="round"/><path class="off" d="M33 48l9 10M42 48l-9 10" stroke="#cf3517" stroke-width="4" stroke-linecap="round"/></svg></button>
+<dialog id="order" aria-labelledby="ot"></dialog><div id="toast" role="status"></div>
+<script src="app.js"></script></body></html>
